@@ -156,13 +156,13 @@ int DrawCells(struct Cell cells[][cellCount],int cellCount){
 void MouseColoring(Color color,struct Cell cells[][cellCount]){
     Vector2 mpos = GetMousePosition();
     float wheel = GetMouseWheelMove();
-    int stroke = 0;
+    int stroke = 1;
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
         int x = mpos.x/cellsize;
         int y = mpos.y/cellsize;
         for(int i=-stroke;i<stroke+1;i++){
         for(int j=-stroke;j<stroke+1;j++){
-        if(0 < x+j < ScreenWidth || 0 < y+i < ScreenHeight){
+        if(0 < x+j && x+j < ScreenWidth && 0 < y+i && y+i < ScreenHeight){
         cells[y+i][x+j].color = color;
         }
         }
