@@ -162,7 +162,7 @@ void MouseColoring(Color color,struct Cell cells[][cellCount]){
         int y = mpos.y/cellsize;
         for(int i=-stroke;i<stroke+1;i++){
         for(int j=-stroke;j<stroke+1;j++){
-        if(0 < x+j && x+j < ScreenWidth && 0 < y+i && y+i < ScreenHeight){
+        if(0 < x+j && x+j < cellCount && 0 < y+i && y+i < cellCount){
         cells[y+i][x+j].color = color;
         }
         }
