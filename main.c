@@ -12,6 +12,8 @@ const int fps = 60;
 const int cellsize = 20;
 const int cellCount = ScreenHeight/cellsize;
 
+float rate = 0.1;
+
 Color Palette[10] = {RED,ORANGE,YELLOW,GREEN,BLUE,PURPLE,VIOLET,BROWN,BLACK,WHITE};
 
 struct Cell
@@ -104,7 +106,7 @@ Color averageColor(struct Cell cells[][cellCount],int x,int y,float decay){
 }
     
 void blurPixels(struct Cell cells[][cellCount]){
-    float rate = 0.1;
+
     //float threshold = 10;
     Color colorMat[cellCount][cellCount];
     for(int y=0;y<cellCount;y++){
@@ -154,7 +156,7 @@ int DrawCells(struct Cell cells[][cellCount],int cellCount){
 void MouseColoring(Color color,struct Cell cells[][cellCount]){
     Vector2 mpos = GetMousePosition();
     float wheel = GetMouseWheelMove();
-    int stroke = 1;
+    int stroke = 0;
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)){
         int x = mpos.x/cellsize;
         int y = mpos.y/cellsize;
